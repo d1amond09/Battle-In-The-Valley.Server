@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Battle_In_The_Valley.Shared.Content.Abilities.AbilityDash" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAIAAAAAABQAAAAAAQAgAAAAgAAAAAA=</HashCode>
+      <FileName>Content\Abilities\AbilityDash.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Abilities.AbilityFireball" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAIAAAAAABQAAAAAAQAgAAAAgAAAAAA=</HashCode>
+      <FileName>Content\Abilities\AbilityFireball.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Abilities.AbilityHeal" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAIAAAAAABQAAAAAAQAgAAAAgAAAAAA=</HashCode>
+      <FileName>Content\Abilities\AbilityHeal.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Abilities.AbilitySmash" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAIAAAAAABQAAAAAAQAgAAAAgAAAAAA=</HashCode>
+      <FileName>Content\Abilities\AbilitySmash.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Items.ItemArmor" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Content\Items\ItemArmor.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Items.ItemBerserkRing" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Content\Items\ItemBerserkRing.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Items.ItemBoots" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Content\Items\ItemBoots.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Content.Items.ItemSword" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Content\Items\ItemSword.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Models.Packet" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="6.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIQCAQgACAEhAAAAAAQAABAAAAAAUAAIAAAgAFAAAA=</HashCode>
+      <FileName>Models\Packet.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Battle_In_The_Valley.Shared.Models.PlayerStats" Collapsed="true">
+    <Position X="8" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAABBAAAAAAEAAAAAAAAAAABAAAAgAAAAA=</HashCode>
+      <FileName>Models\PlayerStats.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Struct Name="Battle_In_The_Valley.Shared.Models.NetVector3" Collapsed="true">
+    <Position X="6.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAYAEAAAAAAQAAAABAgAAAAAAAYAE=</HashCode>
+      <FileName>Models\NetVector3.cs</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Interface Name="Battle_In_The_Valley.Shared.Interfaces.IAbility" Collapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAIAAAAAABQAAAAAAQAgAAAAgAAAAAA=</HashCode>
+      <FileName>Interfaces\IAbility.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Battle_In_The_Valley.Shared.Interfaces.IDamageable" Collapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAgAAAAEAAAAAAAAAAAEAAAgAAAAAA=</HashCode>
+      <FileName>Interfaces\IDamageable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Battle_In_The_Valley.Shared.Interfaces.IItem" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Interfaces\IItem.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="Battle_In_The_Valley.Shared.Enums.AbilityTargetType" Collapsed="true">
+    <Position X="6.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAEAAAACABAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enums\AbilityTargetType.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Battle_In_The_Valley.Shared.Enums.GameState" Collapsed="true">
+    <Position X="8" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAA=</HashCode>
+      <FileName>Enums\GameState.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Battle_In_The_Valley.Shared.Enums.PacketType" Collapsed="true">
+    <Position X="6.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgwAAAAABTAAABAAAAAAAAAABAAECAgAAgAAAAAQA=</HashCode>
+      <FileName>Enums\PacketType.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Battle_In_The_Valley.Shared.Enums.Team" Collapsed="true">
+    <Position X="8" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>Enums\Team.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

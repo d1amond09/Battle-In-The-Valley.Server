@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Battle-In-The-Valley.Server", "Battle-In-The-Valley.Server\Battle-In-The-Valley.Server.csproj", "{9798A80F-51A3-4818-9093-5BA58F69EFB0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Battle_In_The_Valley.Shared", "Battle_In_The_Valley.Shared\Battle_In_The_Valley.Shared.csproj", "{5AB1098C-F54F-474E-AE84-2984D7541058}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9798A80F-51A3-4818-9093-5BA58F69EFB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9798A80F-51A3-4818-9093-5BA58F69EFB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9798A80F-51A3-4818-9093-5BA58F69EFB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9798A80F-51A3-4818-9093-5BA58F69EFB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AB1098C-F54F-474E-AE84-2984D7541058}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AB1098C-F54F-474E-AE84-2984D7541058}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AB1098C-F54F-474E-AE84-2984D7541058}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AB1098C-F54F-474E-AE84-2984D7541058}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D83D73B8-44E3-4B81-82B6-B96DACC1A862}
+	EndGlobalSection
+EndGlobal
