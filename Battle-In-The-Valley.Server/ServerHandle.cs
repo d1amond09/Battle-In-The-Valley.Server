@@ -13,6 +13,7 @@ public class ServerHandle
 	{
 		_packetHandlers = new Dictionary<int, Action<int, Packet>>
 			{
+				{ (int)PacketType.WelcomeReceived, HandleWelcomeReceived },
 				{ (int)PacketType.TeamChangeRequest, HandleTeamChange },
 				{ (int)PacketType.PlayerReady, HandlePlayerReady },
 				{ (int)PacketType.JoinRequest, HandleJoinRequest },
@@ -42,6 +43,16 @@ public class ServerHandle
 				}
 			}
 		}
+	}
+
+	private static void HandleWelcomeReceived(int fromClient, Packet packet)
+	{
+		string username = packet.ReadString();
+
+		Console.WriteLine($"Client {fromClient} set username to '{username}'.");
+		GameServer.Clients[fromClient].Username = username;
+
+		ServerSend.SendLobbyState();
 	}
 
 	public static void HandlePacket(int fromClient, Packet packet)

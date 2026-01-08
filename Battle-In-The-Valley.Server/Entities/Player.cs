@@ -10,7 +10,7 @@ public class Player : IDamageable
 	public int Id { get; private set; }
 	public Team Team { get; private set; }
 	public NetVector3 Position { get; private set; }
-	public float CollisionRadius => 0.5f;
+	public float CollisionRadius => 0.2f;
 	public bool IsDead { get; private set; }
 	public PlayerStats Stats { get; private set; }
 
@@ -136,7 +136,7 @@ public class Player : IDamageable
 		if (_attackCooldown > 0) return;
 		NetVector3 forward = GetForwardDirection();
 
-		GameServer.SpawnProjectile(this.Id, this.Position, forward, this.Team, this.Stats.Damage, 25f, 2f, false, 0.5f);
+		GameServer.SpawnProjectile(ProjectileType.BasicAttack, this.Id, this.Position, forward, this.Team, this.Stats.Damage, 25f, 2f, false, 0.5f);
 
 		ServerSend.SendAbilityUsedVFX(this.Id, 0, this.Position);
 		_attackCooldown = 0.85f;
@@ -239,7 +239,7 @@ public class Player : IDamageable
 				}
 
 				float fireballPower = ability.GetPower(Stats);
-				GameServer.SpawnProjectile(this.Id, this.Position, d, this.Team, fireballPower, 15f, 5f, true, 1.0f);
+				GameServer.SpawnProjectile(ProjectileType.Fireball, this.Id, this.Position, d, this.Team, fireballPower, 15f, 5f, true, 1.0f);
 
 				break;
 

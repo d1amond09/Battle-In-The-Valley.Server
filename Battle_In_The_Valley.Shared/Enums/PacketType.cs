@@ -3,6 +3,7 @@
 	public enum PacketType
 	{
 		Welcome = 1,
+		WelcomeReceived,
 		LobbyStateUpdate, 
 		TeamChangeRequest,  
 		PlayerReady,

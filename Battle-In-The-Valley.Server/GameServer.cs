@@ -36,28 +36,40 @@ public class GameServer
 		}
 
 		ResetGame();
-
-		_tcpListener = new TcpListener(IPAddress.Any, Port);
-		_tcpListener.Start();
-		_tcpListener.BeginAcceptTcpClient(new AsyncCallback(TCPConnectCallback), null);
 	}
 
 	private static void TCPConnectCallback(IAsyncResult ar)
 	{
-		TcpClient client = _tcpListener.EndAcceptTcpClient(ar);
-		_tcpListener.BeginAcceptTcpClient(new AsyncCallback(TCPConnectCallback), null);
-
-		Console.WriteLine($"Incoming connection from {client.Client.RemoteEndPoint}...");
-
-		for (int i = 1; i <= MaxPlayers; i++)
+		try
 		{
-			if (Clients[i].Socket == null)
+			TcpClient client = _tcpListener.EndAcceptTcpClient(ar);
+
+			_tcpListener.BeginAcceptTcpClient(new AsyncCallback(TCPConnectCallback), null);
+
+			Console.WriteLine($"Incoming connection from {client.Client.RemoteEndPoint}...");
+
+			for (int i = 1; i <= MaxPlayers; i++)
 			{
-				Clients[i].Connect(client);
-				return;
+				if (Clients[i].Socket == null)
+				{
+					Clients[i].Connect(client);
+					return;
+				}
 			}
+			Console.WriteLine($"{client.Client.RemoteEndPoint} failed to connect: Server Full!");
 		}
-		Console.WriteLine($"{client.Client.RemoteEndPoint} failed to connect: Server Full!");
+		catch (SocketException ex)
+		{
+			Console.WriteLine($"SocketException in TCPConnectCallback (likely intended on reset): {ex.Message}");
+		}
+		catch (ObjectDisposedException)
+		{
+			Console.WriteLine("TCPListener was closed, ignoring callback.");
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error in TCPConnectCallback: {ex.Message}");
+		}
 	}
 
 	public static void Update()
@@ -113,9 +125,9 @@ public class GameServer
 		ServerSend.SendGameEnd(winner);
 	}
 
-	public static void SpawnProjectile(int ownerId, NetVector3 startPos, NetVector3 direction, Team team, float damage, float speed, float lifetime, bool isAreaEffect, float collisionRadius)
+	public static void SpawnProjectile(ProjectileType type, int ownerId, NetVector3 startPos, NetVector3 direction, Team team, float damage, float speed, float lifetime, bool isAreaEffect, float collisionRadius)
 	{
-		var projectile = new Projectile(_nextProjectileId, ownerId, startPos, direction, team, damage, speed, lifetime, isAreaEffect, collisionRadius);
+		var projectile = new Projectile(type, _nextProjectileId, ownerId, startPos, direction, team, damage, speed, lifetime, isAreaEffect, collisionRadius);
 		Projectiles.Add(projectile);
 		_nextProjectileId++;
 	}
@@ -146,23 +158,35 @@ public class GameServer
 
 	public static void ResetGame()
 	{
+		Console.WriteLine("--- Resetting Game State ---");
+		if (_tcpListener != null)
+		{
+			_tcpListener.Stop();
+			_tcpListener = null;
+		}
+
 		CurrentState = GameState.Lobby;
 		IsGameOver = false;
-
 		Projectiles.Clear();
 		Damageables.Clear();
+		_nextProjectileId = 1;
 
-		foreach (var client in Clients.Values)
+		for (int i = 1; i <= MaxPlayers; i++)
 		{
-			client.Player = null;
-			client.IsReady = false;
-			client.Team = Team.None;
+			if (Clients[i].Socket != null)
+			{
+				Clients[i].Disconnect(); 
+			}
 		}
 
 		RedBoss = new Boss(Team.Red, new NetVector3(-40, 5, 0));
 		BlueBoss = new Boss(Team.Blue, new NetVector3(40, 5, 0));
 
-		Console.WriteLine("Game state has been reset to Lobby.");
+		_tcpListener = new TcpListener(IPAddress.Any, Port);
+		_tcpListener.Start();
+		_tcpListener.BeginAcceptTcpClient(new AsyncCallback(TCPConnectCallback), null);
+
+		Console.WriteLine("Game state has been reset to Lobby. Now accepting new connections.");
 
 		ServerSend.SendLobbyState();
 	}

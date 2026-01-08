@@ -10,6 +10,7 @@ public class Projectile
 	public NetVector3 Position { get; private set; }
 	public Team Team { get; private set; }
 	public float Damage { get; private set; }
+	public ProjectileType Type { get; private set; }
 	public bool IsDestroyed { get; private set; }
 
 	private NetVector3 _direction;
@@ -18,8 +19,9 @@ public class Projectile
 	private bool _isAreaEffect; 
 	private float _collisionRadius;
 
-	public Projectile(int id, int ownerId, NetVector3 startPosition, NetVector3 direction, Team team, float damage, float speed, float lifetime, bool isAreaEffect = false, float collisionRadius = 0.5f)
+	public Projectile(ProjectileType type, int id, int ownerId, NetVector3 startPosition, NetVector3 direction, Team team, float damage, float speed, float lifetime, bool isAreaEffect = false, float collisionRadius = 0.5f)
 	{
+		Type = type;
 		Id = id;
 		OwnerId = ownerId;
 		Position = startPosition;
@@ -97,15 +99,37 @@ public class Projectile
 
 	private void ApplyAreaDamage(NetVector3 explosionCenter)
 	{
-		float areaRadius = 2.0f; 
+		float areaRadius = 2.0f;
+		Console.WriteLine($"--- Applying Area Damage at ({explosionCenter.X:F1}, {explosionCenter.Y:F1}, {explosionCenter.Z:F1}) with radius {areaRadius} ---");
+
 		foreach (var target in GameServer.Damageables)
 		{
-			if (target.Team == this.Team || target.IsDead) continue;
+			string targetType = target.GetType().Name;
 
-			if (NetVector3.Distance(explosionCenter, target.Position) <= areaRadius)
+			if (target.Team == this.Team || target.IsDead)
 			{
+				Console.WriteLine($" > Skipping target {targetType} (Team {target.Team}): Same team or dead.");
+				continue;
+			}
+
+			float dx = explosionCenter.X - target.Position.X;
+			float dz = explosionCenter.Z - target.Position.Z;
+			float horizontalDistance = (float)Math.Sqrt(dx * dx + dz * dz);
+
+			Console.WriteLine($" > Checking target {targetType} (Team {target.Team}). Horizontal Distance: {horizontalDistance:F2}");
+
+			if (horizontalDistance <= areaRadius + target.CollisionRadius)
+			{
+				Console.ForegroundColor = ConsoleColor.Green;
+				Console.WriteLine($"   >> SUCCESS: Target is in range. Applying damage.");
+				Console.ResetColor();
 				target.TakeDamage(this.Damage);
-				Console.WriteLine($"Area damage applied to {target.GetType().Name} on team {target.Team}");
+			}
+			else
+			{
+				Console.ForegroundColor = ConsoleColor.Yellow;
+				Console.WriteLine($"   >> FAIL: Target is out of range.");
+				Console.ResetColor();
 			}
 		}
 	}

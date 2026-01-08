@@ -23,10 +23,23 @@ public class ServerClient
 	{
 		Id = id;
 		_receivedData = new Packet();
+		Reset();
+	}
+
+	public void Reset()
+	{
+		Socket = null;
+		_stream = null;
+		Player = null;
+		Team = Team.None;
+		IsReady = false;
+		Username = ""; 
+		_receivedData?.Reset();
 	}
 
 	public void Connect(TcpClient socket)
 	{
+		Reset();
 		Socket = socket;
 		Socket.ReceiveBufferSize = 4096;
 		Socket.SendBufferSize = 4096;
@@ -37,11 +50,10 @@ public class ServerClient
 
 		_stream.BeginRead(_receiveBuffer, 0, 4096, ReceiveCallback, null);
 
-		Username = $"Player_{Id}";
+		Username = $"Connecting...";
 		Console.WriteLine($"Client {Id} ({Username}) connected.");
 
 		ServerSend.Welcome(Id, "Welcome to the Valley!");
-		ServerSend.SendLobbyState(Id);
 		ServerSend.SendLobbyState();
 	}
 
@@ -120,7 +132,8 @@ public class ServerClient
 		{
 			if (Socket != null && Socket.Connected)
 			{
-				_stream.Write(packet.ToArray(), 0, packet.Length());
+				byte[] buffer = packet.ToArray();
+				_stream.Write(buffer, 0, buffer.Length);
 			}
 		}
 		catch (Exception e)
@@ -136,23 +149,13 @@ public class ServerClient
 
 		Console.WriteLine($"Client {Id} ({Username}) has disconnected.");
 
-		Team teamBeforeDisconnect = this.Team;
-
-		this.Team = Team.None;
-		this.IsReady = false;
-		this.Player = null;
+		Socket?.Close();
 
 		ThreadManager.ExecuteOnMainThread(() =>
 		{
 			GameServer.OnClientDisconnected(Id);
 		});
 
-		Socket?.Close();
-		Socket = null;
-
-		if (teamBeforeDisconnect != Team.None && GameServer.CurrentState == GameState.Lobby)
-		{
-			ServerSend.SendLobbyState();
-		}
+		Reset();
 	}
 }

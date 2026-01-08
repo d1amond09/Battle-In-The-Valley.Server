@@ -1,4 +1,5 @@
-﻿using Battle_In_The_Valley.Shared;
+﻿using System;
+using Battle_In_The_Valley.Shared;
 using Battle_In_The_Valley.Shared.Enums;
 using Battle_In_The_Valley.Shared.Models;
 
@@ -22,12 +23,14 @@ public class ServerSend
 	private static void SendTCPData(int toClient, Packet packet)
 	{
 		packet.Wrap();
+		Console.WriteLine($"--> Sending packet (ID: {(PacketType)packet.ReadInt(false)}) to client {toClient}. Size: {packet.Length()} bytes.");
 		GameServer.Clients[toClient].SendData(packet);
 	}
 
 	private static void SendTCPDataToAll(Packet packet)
 	{
 		packet.WriteLength();
+		Console.WriteLine($"--> Sending packet (ID: {(PacketType)packet.ReadInt(false)}) to ALL clients. Size: {packet.Length()} bytes.");
 		foreach (var client in GameServer.Clients.Values)
 		{
 			if (client.Socket != null) client.SendData(packet);
@@ -92,6 +95,7 @@ public class ServerSend
 		foreach (var c in playersInGame)
 		{
 			packet.Write(c.Player.Id);
+			packet.Write(c.Username);
 			packet.Write((int)c.Player.Team);
 			packet.Write(c.Player.Position);
 			packet.Write(c.Player.CurrentHp);
@@ -103,6 +107,7 @@ public class ServerSend
 		foreach (var projectile in GameServer.Projectiles)
 		{
 			packet.Write(projectile.Id);
+			packet.Write((int)projectile.Type);
 			packet.Write(projectile.Position);
 		}
 
